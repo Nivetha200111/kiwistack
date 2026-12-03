@@ -6,6 +6,7 @@ A UI Builder page in a Next Experience workspace or app, for any module. Example
 
 | Steps | Agent |
 |-|-|
+| before 3 | **kiwi-crawler**, when kiwi-team's step 0 calls for it |
 | 3 | **kiwi-recon** and **kiwi-domain**, in parallel |
 | 4 and 7 | **kiwi-designer** |
 | 2, 5, 6, 8 and 9 | **kiwi-builder** |

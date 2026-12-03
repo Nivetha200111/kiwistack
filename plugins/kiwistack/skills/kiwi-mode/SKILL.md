@@ -58,6 +58,7 @@ Open the principle (`../principle-<name>/SKILL.md`) before you apply it, and nam
 Match the task to one playbook. Copy its steps into the task list word for word. A skipped step stays on the list with `skip: <reason>`.
 
 - **Investigation** (`playbooks/investigation.md`): how something works on this instance. Read-only, cited answer.
+- **Gather requirements** (`playbooks/gather-requirements.md`): cited needs from the web, checked on the instance. Read-only.
 - **Build a page** (`playbooks/build-a-page.md`): a UI Builder page or workspace view.
 - **Feature** (`playbooks/feature.md`): scoped-app logic.
 - **Bug fix** (`playbooks/bug-fix.md`): reproduce, root-cause, fix, prove.

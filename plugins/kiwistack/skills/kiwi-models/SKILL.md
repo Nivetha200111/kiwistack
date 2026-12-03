@@ -1,6 +1,6 @@
 ---
 name: kiwi-models
-description: Shows and changes which model (and reasoning effort) each kiwistack agent role runs on - recon, domain, designer, builder, qa, security, reviewer, slop - per user or per project, overriding the agents' built-in defaults. Use for /kiwi-models, "use opus for QA", "make the reviewer a different model", or "reset kiwistack models".
+description: Shows and changes which model (and reasoning effort) each kiwistack agent role runs on - crawler, recon, domain, designer, builder, qa, security, reviewer, slop - per user or per project, overriding the agents' built-in defaults. Use for /kiwi-models, "use opus for QA", "make the reviewer a different model", or "reset kiwistack models".
 disable-model-invocation: true
 ---
 
@@ -12,6 +12,7 @@ Every kiwistack role has a built-in default model, set in its agent file. A mode
 
 | Role | Agent | Default | Why |
 |-|-|-|-|
+| crawler | `kiwistack:kiwi-crawler` | `sonnet` | Reads many pages, keeps few |
 | recon | `kiwistack:kiwi-recon` | `sonnet` | Many fast, factual queries |
 | domain | `kiwistack:kiwi-domain` | `opus` | Judgment about definitions |
 | designer | `kiwistack:kiwi-designer` | `opus` | Judgment about the persona and copy |

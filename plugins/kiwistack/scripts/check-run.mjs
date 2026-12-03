@@ -46,6 +46,34 @@ export function findingsProblems(file, text, heading) {
     .map((b) => `${file}: finding "${b.split('\n')[0].slice(4).trim()}" has no Proof: line. Prove it or move it under "## Not proven".`);
 }
 
+/**
+ * Problems with requirements.md (kiwi-crawler). Every requirement cites a page that was opened, says how to
+ * confirm it, was looked up by recon, and was adopted or dropped. With no crawl, decisions.md says why.
+ */
+export function requirementsProblems(text, { decisions = '', recon = '' } = {}) {
+  if (text === null) {
+    return /^\W*Crawl:\s*skipped\s*\(\S/mi.test(decisions) ? [] : ['No requirements.md, and decisions.md has no "Crawl: skipped (<reason>)" line.'];
+  }
+  const problems = ['## Problem', '## Requirements', '## Not found', '## Pages read']
+    .filter((s) => !text.includes(s)).map((s) => `requirements.md has no "${s}" section.`);
+  const bare = (url) => url?.replace(/[.,;:`]+$/, '');
+  const pages = new Set((sectionOf(text, '## Pages read').match(/https?:\/\/[^\s)>\]]+/g) || []).map(bare));
+  const looked = sectionOf(recon, '## Requirements');
+  const blocks = sectionOf(text, '## Requirements').split(/\n(?=### )/).filter((b) => b.startsWith('### '));
+  for (const b of blocks) {
+    const title = b.split('\n')[0].slice(4).trim();
+    const id = title.match(/^R\d+\b/)?.[0];
+    if (!id) { problems.push(`requirements.md: "${title}" has no R number.`); continue; }
+    const source = bare(b.match(/^\s*-\s*Source:\s*<?(https?:\/\/[^\s)>\]]+)/m)?.[1]);
+    if (!source) problems.push(`requirements.md: ${id} has no Source: URL. Cite a page that was opened, or cut it.`);
+    else if (!pages.has(source)) problems.push(`requirements.md: ${id} cites ${source}, which is not under "## Pages read".`);
+    if (!/^\s*-\s*Confirm:\s*\S/m.test(b)) problems.push(`requirements.md: ${id} has no Confirm: line.`);
+    if (!new RegExp(`^\\W*${id}\\W*:\\W*(adopt|drop)`, 'mi').test(decisions)) problems.push(`decisions.md neither adopts nor drops ${id}.`);
+    if (!new RegExp(`\\b${id}\\b`).test(looked)) problems.push(`recon.md "## Requirements" does not cover ${id}.`);
+  }
+  return problems;
+}
+
 export function checkRun(dir) {
   const problems = [];
   const read = (f) => (existsSync(join(dir, f)) ? readFileSync(join(dir, f), 'utf8') : null);
@@ -58,6 +86,8 @@ export function checkRun(dir) {
     for (const s of sections) if (!text.includes(s)) problems.push(`${file} has no "${s}" section.`);
   }
   if (!read('spec.json') && !read('design.md')) problems.push('Missing spec.json or design.md: nothing records what was designed.');
+
+  problems.push(...requirementsProblems(read('requirements.md'), { decisions: read('decisions.md') || '', recon: read('recon.md') || '' }));
 
   const files = readdirSync(dir);
   if (!files.some((f) => /\.(png|jpe?g)$/i.test(f))) problems.push('No screenshot in the run folder: the page was never shown to have rendered.');

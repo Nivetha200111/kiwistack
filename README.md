@@ -29,7 +29,7 @@ plugins/kiwistack/
   skills/sn-modules/         starting maps per module (tables, lifecycles, page ideas)
   skills/principle-*         short rules: scope, never modify OOTB, update set discipline, query hygiene, ...
   agents/kiwi-agent.md       worker for delegated build steps
-  agents/kiwi-*.md           the team: recon, domain, designer, builder, qa, security, reviewer, slop checker
+  agents/kiwi-*.md           the team: crawler, recon, domain, designer, builder, qa, security, reviewer, slop checker
   mcp/servicenow/            guarded ServiceNow MCP server (Node, zero dependencies)
   hooks/                     forces a permission prompt for deletes and approved out-of-scope writes
   scripts/                   preflight (approval hook check), proof gate, model resolution
@@ -38,7 +38,7 @@ tools/spike-ux-roundtrip.mjs phase 1 spike: clone a UI Builder page through the 
 ```
 
 **How the skills are written.** They follow the checklist in Matt Pocock's talk "Building Great Agent Skills: The Missing Manual", and the linter enforces it:
-- **Trigger.** Only `kiwi-mode` is model-invoked. Every other skill is user-invoked (`/name`) and opened by path from the step that needs it. Claude Code keeps a user-invoked skill's description out of context, so a session carries about 1,300 characters of kiwistack descriptions (kiwi-mode plus the agents) instead of about 12,000. (`claude plugin details` still estimates every description as always-on.)
+- **Trigger.** Only `kiwi-mode` is model-invoked. Every other skill is user-invoked (`/name`) and opened by path from the step that needs it. Claude Code keeps a user-invoked skill's description out of context, so a session carries about 1,500 characters of kiwistack descriptions (kiwi-mode plus the agents) instead of about 12,000. (`claude plugin details` still estimates every description as always-on.)
 - **Structure.** Each `SKILL.md` stays under 900 words. Material only one branch needs, such as UI Builder's template path, sits in `references/` behind a pointer.
 - **Pruning.** A long sentence that appears in two files fails the lint.
 
@@ -52,6 +52,7 @@ Every build runs as a team of specialists (`/kiwi-team`, used by `/kiwi-mode`). 
 
 | Role | Does | Writes to instance | Default model |
 |-|-|-|-|
+| `kiwi-crawler` | Gathers requirements from the web: opens the pages you name, then regulations and ServiceNow docs, and cites each requirement to a page it read | No (no instance access at all) | Sonnet |
 | `kiwi-recon` | Instance facts, real counts, traps such as subclasses and ignored fields | No | Sonnet |
 | `kiwi-domain` | Turns the business question into exact definitions ("laptop" means servers excluded) | No | Opus |
 | `kiwi-designer` | Persona, page spec, rubric check | No (files only) | Opus |
@@ -63,6 +64,7 @@ Every build runs as a team of specialists (`/kiwi-team`, used by `/kiwi-mode`). 
 
 **How it runs:**
 - A preflight first proves the approval hook still asks before deletes and `user_approved` writes. If someone disabled it, the run doesn't start.
+- The crawler gathers candidate requirements first, unless the request already specifies the result. It gets web search, page fetch and file write only. Recon then checks each candidate on the instance, and the coordinator adopts or drops it. Its method borrows from pstack's `sharpen`, `reframe`, `why` and `recall` skills: deeper not bigger, the rawest source first, cut what you can't confirm, and a null result is a finding.
 - Recon and domain run in parallel, then the design, then the build.
 - QA, security, the reviewer and the slop checker then run in parallel, followed by one fix round.
 - Every finding carries a proof: the query it ran and what came back, a quoted line, or a screenshot. Suspicions go under "Not proven" and never reach the builder.
@@ -72,6 +74,7 @@ Every build runs as a team of specialists (`/kiwi-team`, used by `/kiwi-mode`). 
 
 **Verification is the product.**
 - A run isn't done until `scripts/check-run.mjs` passes. It needs:
+  - for a crawl, a source page for every requirement, recon's check and an adopt-or-drop decision; otherwise a stated reason for skipping it;
   - a count table checked against the instance;
   - a screenshot;
   - security, review and slop verdicts;
@@ -131,7 +134,7 @@ Then run `/setup-kiwistack` to connect your dev instance over OAuth.
 
 **Text-only edition.** `kiwistack-skills` (in `plugins/kiwistack-skills`) has the principles, the domain skills and the reviewer, with no server, hooks or scripts. It's the edition for the Claude plugin directory, which accepts only text plugins from unverified publishers. It can't touch an instance on its own: it works through the ServiceNow SDK or a ServiceNow MCP server you already use. Install it with `/plugin install kiwistack-skills@kiwistack`. Its skills are generated from the full plugin's by `tools/build-skills-edition.mjs`, so edit the full plugin and rebuild.
 
-**Cost.** A team run spends a lot of tokens: eight or nine agents re-checking each other. The HRSD onboarding build took 156 minutes. Use `/kiwi-models` to put roles on cheaper models, and use a single `kiwi-agent` step for small changes.
+**Cost.** A team run spends a lot of tokens: up to ten agents re-checking each other. The HRSD onboarding build took 156 minutes. Use `/kiwi-models` to put roles on cheaper models, and use a single `kiwi-agent` step for small changes.
 
 ## Status
 

@@ -62,6 +62,7 @@ const REWRITE = {
     ['- `captured_in_update_set: true` for each write, and the update set contents listed.', '- Every write found in the update set (`sys_update_xml`), and the contents listed.'],
   ],
   'principle-scope-everything/SKILL.md': [
+    ['belongs to the target app scope in `~/.kiwistack/config.json`.', 'belongs to the target app scope agreed with the user.'],
     ['- Check that `sn_instance_info` shows the right scope and that `update_set_ok` is true before the first write.',
       "- Before the first write, check the application picker shows the target scope and the update set picker shows the task's set, not Default."],
     ['- When `sn_upsert` reports `record_scope_ok: false`, stop.', '- When a record you wrote lands in another scope, stop.'],
@@ -89,8 +90,18 @@ const REWRITE = {
   ],
   'fluent-sdk/SKILL.md': [
     ['They go through **ui-builder**.', "Build them in UI Builder, or with the full kiwistack plugin's page tools."],
-    ["If the user can't, build what you can through the MCP server (`sn_upsert` for roles, script includes, ATF tests) and list what's left for them: ACLs can't go through the MCP server.",
-      "If the user can't, stop and list what they need to set up. This edition has no other way to write to the instance."],
+    ['Covers project setup, OAuth authentication, the metadata', 'Covers working in an SDK project the user has set up, the metadata'],
+    ["1. Ask before creating a project in the user's repo. Then run `npx @servicenow/sdk init` in an empty folder (or `now-sdk init`), with the app's name and scope. The scope must match `~/.kiwistack/config.json`.",
+      "1. The user creates the SDK project, in an empty folder, with the app's name and scope. If there is no project yet, say so and stop: don't create one yourself."],
+    ['   - To bring an existing app under source control, use the SDK\'s conversion command (`now-sdk transform` on recent versions; check `now-sdk --help`).',
+      "   - The SDK can also convert an existing app into a project. The user runs that step too."],
+    ["2. Authenticate to the dev instance with `now-sdk auth`, using OAuth if the installed version supports it. The user enters the credentials in the terminal. You never type them. Ask for this at the start of the task, not when you first need it, so an otherwise unattended run doesn't stall. If the user can't, build what you can through the MCP server (`sn_upsert` for roles, script includes, ATF tests) and list what's left for them: ACLs can't go through the MCP server.",
+      "2. The user connects the project to their dev instance. Never run the sign-in step, and never ask for or type credentials. At the start of the task, check that the project is already connected, so an otherwise unattended run doesn't stall. If it isn't, stop and say what's missing."],
+    ['1. Write the ATF test first (**atf**).', '1. Write the ATF test first, in Fluent where the installed SDK supports it.'],
+    ["4. `now-sdk install` deploys to the instance. Ask the user the first time in a task. After that it's routine on dev.",
+      "4. `now-sdk install` deploys to the user's dev instance. Ask before each install."],
+    ['- If the installed SDK can pull instance metadata into the project (check `now-sdk --help` for a transform or download command), run it and commit the generated files.',
+      '- If the installed SDK can pull instance metadata into the project, ask the user to run that step, then commit the generated files.'],
     ['5. Run the ATF suite (`sn_atf_run_suite`) and verify (**sn-verify**).', '5. Run the ATF suite on the instance, then check the result yourself: the records, the page and the update set.'],
     ['UI Builder records written through the MCP server live on the instance and in the `kiwi/` update set, not in the repo.', 'UI Builder records live on the instance and in the `kiwi/` update set, not in the repo.'],
     ['Treat deletes as `needs_approval`, and', `Treat deletes as needing ${GO_AHEAD}, and`],
@@ -113,6 +124,7 @@ const REWRITE = {
     ["and the coordinator doesn't send it to the builder.", "and nobody acts on it until it's proven."],
   ],
   'flow-designer/SKILL.md': [
+    ['Open `https://<host>/now/flow-designer` (the user signs in), create', "Open Flow Designer on the user's instance, create"],
     ['records** with `sn_upsert`.', 'records** through the Table API or a script.'],
     ['(`sys_flow_context` with `sn_query`)', '(`sys_flow_context`)'],
   ],
@@ -143,7 +155,7 @@ const MODULE_REFS = [
   [/[Ss]earch `sn_plugins` for/g, (m) => (m[0] === 'S' ? 'Search' : 'search') + ' the plugin list for'],
 ];
 // Tool names of the guarded server. None may survive in the edition.
-const SERVER_TOKEN = /\bsn_(query|get|upsert|delete|schema|plugins|instance_info|update_set|ux_[a-z_]+|atf_run_suite|app_audit|component_catalog)\b|needs_approval|captured_in_update_set|\.kiwi\/runs|scripts\//;
+const SERVER_TOKEN = /\bsn_(query|get|upsert|delete|schema|plugins|instance_info|update_set|ux_[a-z_]+|atf_run_suite|app_audit|component_catalog)\b|needs_approval|captured_in_update_set|\.kiwi\/runs|scripts\/|~\/\.kiwistack|\bnpx\b|now-sdk auth|\*\*atf\*\*/;
 
 function files(dir) {
   return readdirSync(dir).flatMap((n) => {

@@ -1,6 +1,6 @@
 {
   "name": "kiwistack-skills",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "ServiceNow development principles, references and an independent reviewer from kiwistack. Text-only edition: no server, hooks or scripts. Start with any ServiceNow request.",
   "author": {
     "name": "kiwistack maintainers"

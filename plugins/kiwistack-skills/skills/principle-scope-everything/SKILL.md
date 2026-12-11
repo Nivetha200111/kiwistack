@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Scope everything
 
-**Rule.** Every record kiwistack creates belongs to the target app scope in `~/.kiwistack/config.json`. A global change, or a change in another app's scope, is the exception, and it needs the user's approval.
+**Rule.** Every record kiwistack creates belongs to the target app scope agreed with the user. A global change, or a change in another app's scope, is the exception, and it needs the user's approval.
 
 **Why.** A scoped app can be reviewed, moved and removed as one unit. Global customisations spread, collide on upgrade and are hard to find later.
 

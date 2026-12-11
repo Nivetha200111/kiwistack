@@ -16,7 +16,7 @@ The text-only edition of [kiwistack](https://github.com/Nivetha200111/kiwistack)
 
 ## What it doesn't have
 
-This edition has no ServiceNow server, no hooks and no scripts, so it can't touch an instance on its own. It works through what you already use: the ServiceNow SDK in your project, a ServiceNow MCP server you've connected, or the REST API with credentials in your own environment.
+This edition has no ServiceNow server, no hooks and no scripts, so it can't touch an instance on its own. It works through what you already use: a ServiceNow SDK project you've already connected to your dev instance, or a ServiceNow MCP server you've connected. It never signs in for you.
 
 The full kiwistack plugin adds the parts that need code:
 - a guarded ServiceNow server that refuses production and writes only inside a `kiwi/` update set;

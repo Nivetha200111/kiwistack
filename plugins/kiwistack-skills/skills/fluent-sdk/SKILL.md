@@ -1,6 +1,6 @@
 ---
 name: fluent-sdk
-description: Source-driven ServiceNow development with the ServiceNow SDK (now-sdk) and the Fluent language. Covers project setup, OAuth authentication, the metadata Fluent supports, build and install, and keeping the repo complete alongside UI Builder records. Use for tables, roles, ACLs, business rules, script includes, client scripts, UI policies, UI actions, properties and ATF tests.
+description: Source-driven ServiceNow development with the ServiceNow SDK (now-sdk) and the Fluent language. Covers working in an SDK project the user has set up, the metadata Fluent supports, build and install, and keeping the repo complete alongside UI Builder records. Use for tables, roles, ACLs, business rules, script includes, client scripts, UI policies, UI actions, properties and ATF tests.
 disable-model-invocation: true
 ---
 
@@ -20,23 +20,23 @@ UI Builder pages are not in Fluent. Build them in UI Builder, or with the full k
 
 Do this once per app.
 
-1. Ask before creating a project in the user's repo. Then run `npx @servicenow/sdk init` in an empty folder (or `now-sdk init`), with the app's name and scope. The scope must match `~/.kiwistack/config.json`.
-   - To bring an existing app under source control, use the SDK's conversion command (`now-sdk transform` on recent versions; check `now-sdk --help`).
-2. Authenticate to the dev instance with `now-sdk auth`, using OAuth if the installed version supports it. The user enters the credentials in the terminal. You never type them. Ask for this at the start of the task, not when you first need it, so an otherwise unattended run doesn't stall. If the user can't, stop and list what they need to set up. This edition has no other way to write to the instance.
+1. The user creates the SDK project, in an empty folder, with the app's name and scope. If there is no project yet, say so and stop: don't create one yourself.
+   - The SDK can also convert an existing app into a project. The user runs that step too.
+2. The user connects the project to their dev instance. Never run the sign-in step, and never ask for or type credentials. At the start of the task, check that the project is already connected, so an otherwise unattended run doesn't stall. If it isn't, stop and say what's missing.
 3. Commit the scaffold.
 
 ## The loop
 
-1. Write the ATF test first (**atf**).
+1. Write the ATF test first, in Fluent where the installed SDK supports it.
 2. Write the metadata in `src/fluent/**/*.now.ts`, and keep server code in plain `.js` or `.ts` modules that the Fluent files import. Each record gets a stable `$id: Now.ID['<descriptive-key>']`. Never reuse or rename keys, or the SDK creates duplicates.
 3. `now-sdk build`. Fix every error.
-4. `now-sdk install` deploys to the instance. Ask the user the first time in a task. After that it's routine on dev.
+4. `now-sdk install` deploys to the user's dev instance. Ask before each install.
 5. Run the ATF suite on the instance, then check the result yourself: the records, the page and the update set.
 
 ## Keeping source complete
 
 UI Builder records live on the instance and in the `kiwi/` update set, not in the repo. When the page is done:
-- If the installed SDK can pull instance metadata into the project (check `now-sdk --help` for a transform or download command), run it and commit the generated files.
+- If the installed SDK can pull instance metadata into the project, ask the user to run that step, then commit the generated files.
 - If it can't, record the update set name in the repo (for example in `docs/instance-artifacts.md`), so the two halves travel together.
 - Mention this in the reply. A mismatch between repo and instance is the most common way source-driven work loses changes.
 

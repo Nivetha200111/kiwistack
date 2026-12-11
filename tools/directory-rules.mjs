@@ -25,6 +25,10 @@ function pngSize(buf) {
 }
 
 /** Returns [file, message] pairs for every rule the plugin folder breaks. */
+// Text the edition must never carry, generated or hand-written: leftovers from the full plugin, package
+// launchers and sign-in steps (the directory refuses plugins that sign in or run little-known packages).
+const FORBIDDEN = /~\/\.kiwistack|\bnpx\b|now-sdk auth|with credentials/i;
+
 export function checkDirectoryRules(dir) {
   const problems = [];
   const bad = (file, msg) => problems.push([file, msg]);
@@ -48,6 +52,8 @@ export function checkDirectoryRules(dir) {
       let text = '';
       try { text = utf8.decode(buf); } catch { bad(file, 'is not valid UTF-8'); continue; }
       if (text.startsWith('#!')) bad(file, 'starts with #!');
+      const hit = text.match(FORBIDDEN);
+      if (hit && ext === '.md') bad(file, `mentions "${hit[0]}": the directory refuses sign-in steps, package launchers and full-plugin leftovers`);
     }
     if (rel.startsWith('.claude-plugin/') && name !== 'plugin.json' && !IMAGE.has(ext)) {
       bad(file, '.claude-plugin may hold only plugin.json and images');

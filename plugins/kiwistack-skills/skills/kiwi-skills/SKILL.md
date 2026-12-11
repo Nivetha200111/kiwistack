@@ -7,7 +7,7 @@ description: ServiceNow development principles and references from kiwistack - s
 
 kiwi-skills is the only skill in this plugin that loads on its own. When a step names another skill in bold, open `../<name>/SKILL.md` and follow it.
 
-**This edition ships no instance tools.** It has no ServiceNow server, no approval hook and no scripts. Read and write the instance only through what the user has set up: the ServiceNow SDK (`now-sdk`) in their project, a ServiceNow MCP server they've connected, or the REST API with credentials they keep in their own environment. Never ask for a password or type one. For guarded writes that refuse production and check every update set, point the user to the full kiwistack plugin on GitHub (`Nivetha200111/kiwistack`).
+**This edition ships no instance tools.** It has no ServiceNow server, no approval hook and no scripts. Read and write the instance only through what the user has set up: the ServiceNow SDK (`now-sdk`) in a project they've already connected, or a ServiceNow MCP server they've connected. Never sign in for the user, and never ask for or type credentials.
 
 ## Non-negotiables
 

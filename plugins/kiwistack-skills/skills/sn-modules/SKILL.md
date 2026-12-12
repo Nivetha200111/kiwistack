@@ -19,4 +19,4 @@ Each reference is a starting map, not the truth. Releases, plugins and customisa
 | CMDB | `references/cmdb.md` | Configuration manager, service owner |
 | Hardware and Software Asset Management | `references/ham-sam.md` | Asset manager, software asset manager |
 
-Modules missing here (SecOps, ITOM, WSD, LSD, and others): read the instance's plugin list and dictionary first, and note what you find in the project's `CLAUDE.md`.
+Modules missing here (SecOps, ITOM, WSD, LSD, and others): read the instance's plugin list and dictionary first, and keep what you find in the project's own notes.

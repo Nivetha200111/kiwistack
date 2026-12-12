@@ -2,10 +2,6 @@
 
 The text-only edition of [kiwistack](https://github.com/Nivetha200111/kiwistack) for Claude Code: ServiceNow development principles, references and an independent reviewer agent. [Privacy](#privacy)
 
-```
-/plugin install kiwistack-skills --marketplace Nivetha200111/kiwistack
-```
-
 ## What's inside
 
 - **kiwi-skills**, the one skill that loads on its own. It applies the principles and opens the others when a task needs them.
@@ -23,12 +19,7 @@ The full kiwistack plugin adds the parts that need code:
 - an approval hook that asks you before deletes and out-of-scope writes;
 - a page compiler, an app audit, and a team of nine agents with a proof gate.
 
-Install it from GitHub:
-
-```
-claude plugin marketplace add Nivetha200111/kiwistack
-claude plugin install kiwistack@kiwistack
-```
+It's on GitHub: [Nivetha200111/kiwistack](https://github.com/Nivetha200111/kiwistack).
 
 ## Privacy
 

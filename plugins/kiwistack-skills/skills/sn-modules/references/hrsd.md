@@ -7,7 +7,7 @@ Confirm everything here against the instance's dictionary and plugin list. Scope
 - HR core: scope `sn_hr_core`. Search the plugin list for `hr`.
 - Lifecycle events (onboarding, offboarding, transfers): scope `sn_hr_le`.
 - Employee Center (the employee portal): Service Portal based, so it's not built with UI Builder.
-- Journeys (on newer releases): search the plugin list for `journey`. If they're installed, prefer configuring a journey over building a custom onboarding UI for employees.
+- Journeys (on newer releases): search the plugin list for `journey`. If they're active, prefer configuring a journey over building a custom onboarding UI for employees.
 - HR Agent Workspace: find it in `sys_ux_page_registry` with `titleLIKEHR`.
 
 ## Core tables

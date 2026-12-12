@@ -16,6 +16,6 @@ disable-model-invocation: true
 - Every write found in the update set (`sys_update_xml`), and the contents listed.
 - For flows, a test execution where every step completed.
 
-**What doesn't count.** "No errors on save." `now-sdk build` passing on its own. Your own reading of the composition JSON. A subagent's "done" without its artifacts.
+**What doesn't count.** "No errors on save." An SDK build passing on its own. Your own reading of the composition JSON. A subagent's "done" without its artifacts.
 
 **When you can't verify** (no ATF role, the user hasn't signed in to the browser), say exactly what is unverified and what is needed to verify it.

@@ -23,7 +23,7 @@ Reuse, in this order: OOTB actions and spokes, existing subflows in the module, 
 
 ## How to build it on this instance
 
-1. **Fluent, when the installed SDK exports flow constructs.** Check `node_modules/@servicenow/sdk` (**fluent-sdk**). Then the flow is source-controlled like everything else.
+1. **Fluent, when the project's SDK version exports flow constructs.** Check its type definitions (**fluent-sdk**). Then the flow is source-controlled like everything else.
 2. **Otherwise, Flow Designer in the built-in browser.** Open Flow Designer on the user's instance, create the flow in the target scope, build the steps from the design, save, and activate. Take a screenshot of the finished flow for the reply.
 3. **Never write `sys_hub_flow`, `sys_hub_action_instance` or other `sys_hub_*` records** through the Table API or a script. Flows compile into snapshots, and hand-written records produce flows that look right and don't run.
 

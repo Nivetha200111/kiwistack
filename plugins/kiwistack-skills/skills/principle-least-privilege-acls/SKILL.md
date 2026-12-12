@@ -15,7 +15,7 @@ disable-model-invocation: true
 - **Client-callable script includes.** Make them client-callable only when needed. Check the role inside each method as well as in the ACL.
 - **Who can create ACLs.** Writing `sys_security_acl` needs the `security_admin` role elevated, and an OAuth token can't elevate. So plan the ACL route before building:
   - Best: need no new ACL. Read through OOTB data resources (the GraphQL record queries), which use the tables' existing ACLs.
-  - Otherwise ship the ACL in Fluent with what it protects, and install it with the SDK (**fluent-sdk**).
+  - Otherwise ship the ACL in Fluent with what it protects, and deploy it with the SDK (**fluent-sdk**).
   - Otherwise ask the user to elevate and create the ACL in the browser, with the `kiwi/` update set selected, and give them the exact type, name, operation and role.
 - **UI Builder data brokers (transform or scripted).** These need an execute ACL (type `ux_data_broker`). Without it the broker is denied to everyone, admin included, and the page shows nothing. Grant it to the page's audience role only. Confirm the ACL type name on the instance.
 - **REST.** Scripted REST resources require authentication and a role.

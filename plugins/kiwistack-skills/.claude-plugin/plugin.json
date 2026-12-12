@@ -1,6 +1,6 @@
 {
   "name": "kiwistack-skills",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "ServiceNow development principles, references and an independent reviewer from kiwistack. Text-only edition: no server, hooks or scripts. Start with any ServiceNow request.",
   "author": {
     "name": "kiwistack maintainers"
@@ -12,7 +12,6 @@
   "keywords": [
     "servicenow",
     "fluent",
-    "now-sdk",
     "ui-builder",
     "update-sets"
   ]

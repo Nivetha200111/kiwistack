@@ -13,9 +13,41 @@ const REFUSED_NAMES = new Set(['hooks.json', '.mcp.json', '.lsp.json', 'monitors
   'pnpm-workspace.yaml', 'pnpm-lock.yaml', 'yarn.lock', '.npmrc', '.yarnrc', '.yarnrc.yml', 'bunfig.toml']);
 const PLUGIN_FIELDS = new Set(['name', 'version', 'description', 'author', 'homepage', 'repository', 'license', 'keywords', 'privacyPolicyUrl']);
 const SAFE_PATH = /^[A-Za-z0-9._\-/]+$/;
-// Text the edition must never carry, generated or hand-written: leftovers from the full plugin, package
-// launchers and sign-in steps (the directory refuses plugins that sign in or run little-known packages).
-const FORBIDDEN = /~\/\.kiwistack|\bnpx\b|now-sdk auth|with credentials/i;
+// The directory's text rule, as stated when it refused 0.4.4 (2026-12-11): "Remove install steps, download
+// and shell commands, package manager names such as npm, variables such as $TOKEN, and names of settings or
+// credentials files such as .mcp.json from every file, including the README and plugin.json. Remove web
+// addresses too, including bare domains and email addresses", plus hook names, agent files such as
+// CLAUDE.md, Claude Code options, ${...} options and character codes. Web addresses may stay in the
+// top-level README and in plugin.json link fields. The check matches words, so these are words too.
+const TEXT_RULES = [
+  [/~\/\.kiwistack/, 'a full-plugin leftover'],
+  [/\b(npx|npm|pnpm|yarn|pip|uvx|pipx|brew|curl|wget)\b|node_modules|now-sdk/i, 'a package manager or shell command'],
+  [/\binstall(s|ed|ing)?\b|\bdownload/i, 'an install or download step'],
+  [/\b(CLAUDE|AGENTS)\.md\b|\.mcp\.json|settings\.json|\.env\b|with credentials/i, 'a settings, credentials or agent file'],
+  [/\b(SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|SubagentStop|PreCompact)\b/, 'a hook name'],
+  [/(^|\s)--[a-z][a-z-]+/m, 'a command-line option'],
+  [/\$[A-Za-z_][A-Za-z0-9_]*|\$\{/, 'a variable'],
+  [/&#?[a-z0-9]+;/i, 'a character code'],
+];
+const WEB_ADDRESS = /https?:\/\/|\bwww\.|\b[\w.-]+@[\w-]+\.[a-z]{2,}\b|\b[a-z0-9-]+\.(com|io|dev|org|net|ai)\b/i;
+// ServiceNow names the edition needs. They match the words above but aren't install steps. If the
+// directory refuses them, appeal: don't rename real tables.
+const ALLOWED = /sn_install_base_item|cmdb_sam_sw_install|\b[Ii]nstall base\b|Discovered installs/g;
+const LINK_FIELDS = new Set(['homepage', 'repository', 'privacyPolicyUrl']);
+
+function textProblems(rel, text) {
+  const out = [];
+  const t = text.replace(ALLOWED, '');
+  for (const [re, what] of TEXT_RULES) {
+    const hit = t.match(re);
+    if (hit) out.push(`has ${what} ("${hit[0].trim()}"): the directory refuses commands and web addresses in plugin text`);
+  }
+  if (rel !== 'README.md') {
+    const hit = t.match(WEB_ADDRESS);
+    if (hit) out.push(`has a web address ("${hit[0]}"): only the top-level README and plugin.json link fields may carry one`);
+  }
+  return out;
+}
 
 function files(dir) {
   return readdirSync(dir).flatMap((n) => {
@@ -51,8 +83,7 @@ export function checkDirectoryRules(dir) {
     let text = '';
     try { text = utf8.decode(buf); } catch { bad(file, 'is not valid UTF-8'); continue; }
     if (text.startsWith('#!')) bad(file, 'starts with #!');
-    const hit = text.match(FORBIDDEN);
-    if (hit && ext === '.md') bad(file, `mentions "${hit[0]}": the directory refuses sign-in steps, package launchers and full-plugin leftovers`);
+    if (ext === '.md') for (const msg of textProblems(rel, text)) bad(file, msg);
     if (rel.startsWith('.claude-plugin/') && name !== 'plugin.json') bad(file, '.claude-plugin may hold only plugin.json');
   }
 
@@ -61,6 +92,8 @@ export function checkDirectoryRules(dir) {
   else {
     const json = JSON.parse(readFileSync(manifest, 'utf8'));
     for (const k of Object.keys(json)) if (!PLUGIN_FIELDS.has(k)) bad(manifest, `field "${k}" isn't on the allowed list`);
+    const rest = Object.fromEntries(Object.entries(json).filter(([k]) => !LINK_FIELDS.has(k)));
+    for (const msg of textProblems('plugin.json', JSON.stringify(rest))) bad(manifest, msg);
   }
   return problems;
 }

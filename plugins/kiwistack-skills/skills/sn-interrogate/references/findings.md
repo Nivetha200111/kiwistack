@@ -7,7 +7,7 @@ Every reviewer reports findings in this shape. A finding with no `Proof:` line d
 ```
 ### F1 (must) The attention count includes servers
 - Where: `x_kiwi_demo_board` data broker `sys_ux_data_broker_transform/3f2a...`, or `spec.json` line 14, or `qa-desktop.png`
-- Proof: a query on `cmdb_ci_computer` for `install_status=1^sys_class_name=cmdb_ci_server` returned 41 rows; the page's base query does not exclude them (spec.json line 14).
+- Proof: a query on `cmdb_ci_computer` for in-use records with `sys_class_name=cmdb_ci_server` returned 41 rows; the page's base query does not exclude them (spec.json line 14).
 - Expected: the agreed definition of "laptop" is `cmdb_ci_computer` minus servers, so the card should show 54, not 95.
 - Fix: add `sys_class_name!=cmdb_ci_server` to the base query.
 ```

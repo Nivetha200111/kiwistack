@@ -19,7 +19,7 @@ Confirm everything here against the instance's dictionary and plugin list.
 | `sc_request` / `sc_req_item` / `sc_task` | Request, requested item, catalog task | The fulfilment chain |
 | `kb_knowledge` | Knowledge article | |
 | `task_sla` / `contract_sla` | SLA instances and definitions | Use for at-risk and breach views |
-| `cmdb_ci` / `cmdb_ci_service` | Affected CIs and services | See `cmdb.md` |
+| `cmdb_ci` / `cmdb_ci_service` | Affected CIs and services | See the CMDB map |
 
 ## Lifecycles
 

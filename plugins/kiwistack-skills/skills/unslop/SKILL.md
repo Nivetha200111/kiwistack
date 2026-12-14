@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Writing rules that strip AI tells from what kiwistack writes - page text, report.md, findings, PR descriptions, release notes and posts. Use before any text reaches a user, when reviewing a report, or for /unslop.
+description: Writing rules that strip AI tells from what kiwistack writes - page text, reports, findings, PR descriptions, release notes and posts. Use before any text reaches a user, when reviewing a report, or for /unslop.
 disable-model-invocation: true
 ---
 

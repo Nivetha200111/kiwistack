@@ -9,7 +9,7 @@ The persona's question: where is each item in a multi-stage process, and what is
 1. **Header.** The page title in the persona's words, a scope filter (my items, team, all) and a date range.
 2. **Summary row.** Three or four highlighted values, such as in progress, at risk, blocked, completed this period. Each one filters the page when clicked.
 3. **Main.** One card per item. A name and avatar. A stage stepper with the current stage marked. Progress per owner or track. One status badge with a label, never colour alone.
-4. **Detail panel**, opened from a card. That item's open tasks grouped by owner, each with its due date and a link to the record.
+4. **Detail panel**, opened from a card. That item's open tasks grouped by owner, each with its due date, and opens the record when clicked.
 5. **States.** Empty ("No onboardings starting in this period", with a hint to change the filter), loading skeletons, error.
 
 Examples: HRSD onboarding and offboarding, a CSM case lifecycle, a change through CAB, a demand through to a project in SPM, an audit engagement in IRM.

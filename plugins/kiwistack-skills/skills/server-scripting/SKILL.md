@@ -24,7 +24,7 @@ disable-model-invocation: true
 - Prefer `GlideQuery` for new reads and writes when the release supports it. It's fluent, throws on bad field names, and makes `count()` and `selectOne()` explicit. Use `GlideRecord` where `GlideQuery` falls short.
 - Follow **principle-query-hygiene**. Use `GlideAggregate` for counts and groupings.
 - Validate inputs at the boundary: script include methods called from the client, data broker inputs, REST parameters. Trust internal callers.
-- Log with `gs.info`, `gs.warn` and `gs.error`, and include a prefix with the app scope. No logging in hot loops.
+- Log with GlideSystem's info, warn and error methods, and include a prefix with the app scope. No logging in hot loops.
 - Never hardcode sys_ids. Look records up by a stable key, or use a system property.
 - Dates: `GlideDateTime`, and keep in mind that values are stored in UTC and shown in the user's time zone.
 

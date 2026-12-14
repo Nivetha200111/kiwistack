@@ -79,6 +79,7 @@ const REWRITE = {
     ['- Finish with `sn_update_set` action `contents`, and list it in the reply.', "- Finish by listing the set's contents (its `sys_update_xml` records) in the reply."],
   ],
   'server-scripting/SKILL.md': [
+    ['- Log with `gs.info`, `gs.warn` and `gs.error`, and include', "- Log with GlideSystem's info, warn and error methods, and include"],
     ['Confirm them on the instance with **sn-recon**.', 'Confirm them on the instance before you use them.'],
   ],
   'sn-architect/SKILL.md': [
@@ -88,6 +89,7 @@ const REWRITE = {
     ['decide from screenshots (**sn-verify**).', 'decide from screenshots of both.'],
   ],
   'unslop/SKILL.md': [
+    ['- page text, report.md, findings,', '- page text, reports, findings,'],
     ['when kiwi-slop-checker reviews a report', 'when reviewing a report'],
   ],
   'fluent-sdk/SKILL.md': [
@@ -98,7 +100,8 @@ const REWRITE = {
     ['**The installed SDK is the source of truth for the API.** Read the type definitions in `node_modules/@servicenow/sdk` (the `core` and `global` exports) before you write a construct.',
       "**The project's SDK version is the source of truth for the API.** Read its type definitions (the `core` and `global` exports) before you write a construct."],
     ['Use Fluent for anything the installed SDK exports:', "Use Fluent for anything the project's SDK version exports:"],
-    ["Each record gets a stable `$id: Now.ID['<descriptive-key>']`.", "Each record gets a stable `Now.ID['<descriptive-key>']` key."],
+    ["Each record gets a stable `$id: Now.ID['<descriptive-key>']`.", 'Each record gets a stable, descriptive ID key from the SDK.'],
+    ['(for example in `docs/instance-artifacts.md`)', "(for example in a short note in the repo's docs folder)"],
     ['3. `now-sdk build`. Fix every error.', '3. Build with the SDK and fix every error.'],
     ['- An SDK install moves the whole application.', '- An SDK deploy moves the whole application.'],
     ['removes it on the next install.', 'removes it on the next deploy.'],
@@ -151,12 +154,28 @@ const REWRITE = {
     ['sn_query returns 11', 'the query returns 11'],
   ],
   'next-experience-design/references/archetypes.md': [
+    ['each with its due date and a link to the record.', 'each with its due date, and opens the record when clicked.'],
     ['from `sn_component_catalog` on the instance', 'from `sys_ux_lib_component` on the instance'],
+  ],
+  'sn-modules/references/ham-sam.md': [
+    ['Coordinate with `hrsd.md`.', 'Coordinate with the HRSD map.'],
+  ],
+  'sn-modules/references/itsm.md': [
+    ['| See `cmdb.md` |', '| See the CMDB map |'],
   ],
   'sn-modules/references/hrsd.md': [
     ["If they're installed, prefer", "If they're active, prefer"],
   ],
   'sn-modules/SKILL.md': [
+    ['| Module | Reference | Typical personas |', '| Module | Map (in `references`) | Typical personas |'],
+    ['| `references/hrsd.md` |', '| hrsd |'],
+    ['| `references/itsm.md` |', '| itsm |'],
+    ['| `references/csm.md` |', '| csm |'],
+    ['| `references/spm.md` |', '| spm |'],
+    ['| `references/irm.md` |', '| irm |'],
+    ['| `references/fsm.md` |', '| fsm |'],
+    ['| `references/cmdb.md` |', '| cmdb |'],
+    ['| `references/ham-sam.md` |', '| ham-sam |'],
     ['before sn-recon confirms the details on the instance.', 'before confirming the details on the instance.'],
     ['**Confirm every table and field with `sn_schema` and every plugin with `sn_plugins` before you use it** (**sn-recon**).',
       "**Confirm every table and field in the instance's dictionary and every plugin in its plugin list before you use them.**"],

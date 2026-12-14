@@ -8,15 +8,15 @@ disable-model-invocation: true
 
 Each reference is a starting map, not the truth. Releases, plugins and customisations change tables, fields and states. **Confirm every table and field in the instance's dictionary and every plugin in its plugin list before you use them.**
 
-| Module | Reference | Typical personas |
+| Module | Map (in `references`) | Typical personas |
 |-|-|-|
-| HR Service Delivery | `references/hrsd.md` | HR agent, HR manager, hiring manager, employee / new hire |
-| IT Service Management | `references/itsm.md` | Service desk agent, major incident manager, change manager, problem manager |
-| Customer Service Management | `references/csm.md` | Customer service agent, CSM manager, account manager |
-| Strategic Portfolio Management | `references/spm.md` | Project manager, portfolio manager, demand manager, scrum team |
-| Integrated Risk Management (GRC) | `references/irm.md` | Risk manager, compliance analyst, control owner, auditor |
-| Field Service Management | `references/fsm.md` | Dispatcher, field technician, FSM manager |
-| CMDB | `references/cmdb.md` | Configuration manager, service owner |
-| Hardware and Software Asset Management | `references/ham-sam.md` | Asset manager, software asset manager |
+| HR Service Delivery | hrsd | HR agent, HR manager, hiring manager, employee / new hire |
+| IT Service Management | itsm | Service desk agent, major incident manager, change manager, problem manager |
+| Customer Service Management | csm | Customer service agent, CSM manager, account manager |
+| Strategic Portfolio Management | spm | Project manager, portfolio manager, demand manager, scrum team |
+| Integrated Risk Management (GRC) | irm | Risk manager, compliance analyst, control owner, auditor |
+| Field Service Management | fsm | Dispatcher, field technician, FSM manager |
+| CMDB | cmdb | Configuration manager, service owner |
+| Hardware and Software Asset Management | ham-sam | Asset manager, software asset manager |
 
 Modules missing here (SecOps, ITOM, WSD, LSD, and others): read the instance's plugin list and dictionary first, and keep what you find in the project's own notes.

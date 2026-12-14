@@ -28,7 +28,7 @@ Do this once per app.
 ## The loop
 
 1. Write the ATF test first, in Fluent where the project's SDK version supports it.
-2. Write the metadata in `src/fluent/**/*.now.ts`, and keep server code in plain `.js` or `.ts` modules that the Fluent files import. Each record gets a stable `Now.ID['<descriptive-key>']` key. Never reuse or rename keys, or the SDK creates duplicates.
+2. Write the metadata in `src/fluent/**/*.now.ts`, and keep server code in plain `.js` or `.ts` modules that the Fluent files import. Each record gets a stable, descriptive ID key from the SDK. Never reuse or rename keys, or the SDK creates duplicates.
 3. Build with the SDK and fix every error.
 4. Deploy to the user's dev instance only with their go-ahead each time.
 5. Run the ATF suite on the instance, then check the result yourself: the records, the page and the update set.
@@ -37,7 +37,7 @@ Do this once per app.
 
 UI Builder records live on the instance and in the `kiwi/` update set, not in the repo. When the page is done:
 - If the project's SDK version can pull instance metadata into the project, ask the user to run that step, then commit the generated files.
-- If it can't, record the update set name in the repo (for example in `docs/instance-artifacts.md`), so the two halves travel together.
+- If it can't, record the update set name in the repo (for example in a short note in the repo's docs folder), so the two halves travel together.
 - Mention this in the reply. A mismatch between repo and instance is the most common way source-driven work loses changes.
 
 ## Pitfalls

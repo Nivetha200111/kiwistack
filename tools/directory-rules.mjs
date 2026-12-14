@@ -2,7 +2,8 @@
 // Text only: no hooks, no local MCP servers, no scripts, no images, no fields Claude Code doesn't read.
 // Used by lint-skills.mjs on plugins/kiwistack-skills.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { join, relative, extname, basename } from 'node:path';
+import { join, relative, extname, basename, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const TEXT = new Set(['.md', '.txt', '.json', '.yaml', '.yml']);
 // Images and fonts: the directory's policy check refused the edition's icon on 2026-12-11 ("Images or
@@ -28,12 +29,21 @@ const TEXT_RULES = [
   [/(^|\s)--[a-z][a-z-]+/m, 'a command-line option'],
   [/\$[A-Za-z_][A-Za-z0-9_]*|\$\{/, 'a variable'],
   [/&#?[a-z0-9]+;/i, 'a character code'],
+  [/\blinks?\b/i, 'the word "link"'],
 ];
 const WEB_ADDRESS = /https?:\/\/|\bwww\.|\b[\w.-]+@[\w-]+\.[a-z]{2,}\b|\b[a-z0-9-]+\.(com|io|dev|org|net|ai)\b/i;
 // ServiceNow names the edition needs. They match the words above but aren't install steps. If the
 // directory refuses them, appeal: don't rename real tables.
 const ALLOWED = /sn_install_base_item|cmdb_sam_sw_install|\b[Ii]nstall base\b|Discovered installs/g;
 const LINK_FIELDS = new Set(['homepage', 'repository', 'privacyPolicyUrl']);
+// 0.4.5 (2026-12-12) was refused for "download, web address, or link" in files whose only such text was
+// dotted names ending in a real domain ending: gs.info, Now.ID, docs/instance-artifacts.md. So any dotted
+// name whose last part is on IANA's list (tools/tlds.txt) counts, except the plugin's own pointers to its
+// Markdown files (references/<x>.md, ../<skill>/SKILL.md), which the skills need to open each other.
+const TLDS = new Set(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'tlds.txt'), 'utf8')
+  .split(/\r?\n/).filter((l) => l && !l.startsWith('#')).map((l) => l.toLowerCase()));
+const DOTTED = /[A-Za-z0-9_<>*'\[\]\/-]+(?:\.[A-Za-z0-9_-]+)+/g;
+const OWN_POINTER = /(^|\/)references\/[^/]+\.md$|(^|\/)SKILL\.md$/;
 
 function textProblems(rel, text) {
   const out = [];
@@ -42,9 +52,12 @@ function textProblems(rel, text) {
     const hit = t.match(re);
     if (hit) out.push(`has ${what} ("${hit[0].trim()}"): the directory refuses commands and web addresses in plugin text`);
   }
-  if (rel !== 'README.md') {
-    const hit = t.match(WEB_ADDRESS);
-    if (hit) out.push(`has a web address ("${hit[0]}"): only the top-level README and plugin.json link fields may carry one`);
+  const hit = t.match(WEB_ADDRESS);
+  if (hit) out.push(`has a web address ("${hit[0]}"): only plugin.json link fields may carry one`);
+  for (const m of t.matchAll(DOTTED)) {
+    const tok = m[0];
+    if (OWN_POINTER.test(tok)) continue;
+    if (TLDS.has(tok.split('.').pop().toLowerCase())) out.push(`has "${tok}", which reads as a web address (it ends in a domain ending)`);
   }
   return out;
 }

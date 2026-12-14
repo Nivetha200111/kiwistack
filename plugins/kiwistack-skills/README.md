@@ -1,6 +1,6 @@
 # kiwistack-skills
 
-The text-only edition of [kiwistack](https://github.com/Nivetha200111/kiwistack) for Claude Code: ServiceNow development principles, references and an independent reviewer agent. [Privacy](#privacy)
+The text-only edition of kiwistack for Claude Code: ServiceNow development principles, references and an independent reviewer agent.
 
 ## What's inside
 
@@ -19,11 +19,11 @@ The full kiwistack plugin adds the parts that need code:
 - an approval hook that asks you before deletes and out-of-scope writes;
 - a page compiler, an app audit, and a team of nine agents with a proof gate.
 
-It's on GitHub: [Nivetha200111/kiwistack](https://github.com/Nivetha200111/kiwistack).
+It's in the same GitHub repository as this edition.
 
 ## Privacy
 
-Through the tools you've connected, Claude reads records from your ServiceNow instance, and those records can include people's names and email addresses. Data goes only to the instance you point it at. kiwistack has no service of its own, so nothing is sent to its maintainers and nothing is kept.
+Through the tools you've connected, Claude reads records from your ServiceNow instance, and those records can include people's names and contact details. Data goes only to the instance you point it at. kiwistack has no service of its own, so nothing is sent to its maintainers and nothing is kept.
 
 ## License
 
